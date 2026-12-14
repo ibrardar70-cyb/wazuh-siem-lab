@@ -1,0 +1,9 @@
+<!-- Add inside <ossec_config> in /var/ossec/etc/ossec.conf on the Wazuh manager.
+     Replace YOUR_API_KEY with your own AbuseIPDB key. NEVER commit a real key. -->
+<integration>
+  <name>custom-abuseipdb.py</name>
+  <hook_url>https://api.abuseipdb.com/api/v2/check</hook_url>
+  <api_key>YOUR_API_KEY</api_key>
+  <rule_id>5710,5712,5763,60122,60204</rule_id>
+  <alert_format>json</alert_format>
+</integration>

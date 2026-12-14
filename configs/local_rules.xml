@@ -1,0 +1,26 @@
+<!-- Custom rules: /var/ossec/etc/rules/local_rules.xml on the Wazuh manager -->
+
+<!-- Task 1: show the AbuseIPDB reply as an alert -->
+<group name="abuseipdb,">
+  <rule id="100200" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="integration">custom-abuseipdb</field>
+    <description>AbuseIPDB: $(abuseipdb.ipAddress) score $(abuseipdb.abuseConfidenceScore)</description>
+  </rule>
+</group>
+
+<!-- Task 2: Sysmon process creation (Event ID 1) -->
+<group name="windows, sysmon, sysmon_process_creation,">
+  <rule id="100150" level="5">
+    <if_group>sysmon_event1</if_group>
+    <description>Sysmon - New process created: $(win.eventdata.image)</description>
+  </rule>
+</group>
+
+<!-- Task 3: PowerShell Script Block Logging (Event ID 4104) -->
+<group name="windows, powershell,">
+  <rule id="100151" level="7">
+    <field name="win.system.eventID">^4104$</field>
+    <description>PowerShell ScriptBlock executed</description>
+  </rule>
+</group>

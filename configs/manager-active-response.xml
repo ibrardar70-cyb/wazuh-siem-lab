@@ -1,0 +1,27 @@
+<!-- Add inside <ossec_config> in /var/ossec/etc/ossec.conf on the Wazuh manager.
+     (A <command> or <active-response> block placed OUTSIDE <ossec_config> stops the manager from starting.) -->
+
+<!-- Task 4a: block the attacker IP on the Linux victim after SSH brute force (rule 5763) for 180 s -->
+<active-response>
+  <disabled>no</disabled>
+  <command>firewall-drop</command>
+  <location>local</location>
+  <rules_id>5763</rules_id>
+  <timeout>180</timeout>
+</active-response>
+
+<!-- Task 4b: RDP brute force on Windows (rule 60204).
+     The default command is already called "netsh", so the custom one is renamed. -->
+<command>
+  <name>netsh-rdp-block</name>
+  <executable>netsh.exe</executable>
+  <timeout_allowed>yes</timeout_allowed>
+</command>
+
+<active-response>
+  <disabled>no</disabled>
+  <command>netsh-rdp-block</command>
+  <location>local</location>
+  <rules_id>60204</rules_id>
+  <timeout>180</timeout>
+</active-response>

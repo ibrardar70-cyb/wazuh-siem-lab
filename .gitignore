@@ -1,0 +1,5 @@
+# Never commit secrets
+*.key
+client.keys
+.env
+*api_key*
